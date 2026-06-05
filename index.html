@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Rose Rocha SEO — Google Business Profile</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --black:#1A1A00;
+  --yellow:#FFE600;
+  --gold:#CDB808;
+  --gold-light:#E8D520;
+  --offwhite:#FAFAF0;
+  --white:#FFFFFF;
+  --g100:#F5F5E6;
+  --g200:#E6E6D0;
+  --g400:#9A9A7A;
+  --g600:#5A5A3A;
+  --r:12px;
+  --rl:20px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--offwhite);color:var(--black);min-height:100vh;line-height:1.6}
+
+/* ── HEADER ── */
+.hdr{background:var(--black);padding:0 24px;height:68px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:90;border-bottom:3px solid var(--yellow)}
+.hdr-brand{display:flex;align-items:center;gap:14px}
+.hdr-monogram{width:40px;height:40px;background:var(--yellow);border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:900;font-size:1.2rem;color:var(--black);flex-shrink:0;letter-spacing:-.02em}
+.hdr-name{font-family:'Playfair Display',serif;font-size:1rem;color:var(--offwhite);font-weight:700;line-height:1.2}
+.hdr-name span{display:block;font-family:'Inter',sans-serif;font-size:.65rem;font-weight:400;color:var(--gold);letter-spacing:.14em;text-transform:uppercase;margin-top:1px}
+.hdr-tag{font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--black);background:var(--yellow);padding:5px 12px;border-radius:100px;white-space:nowrap}
+
+/* ── HERO ── */
+.hero{background:var(--black);padding:56px 24px 48px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,rgba(205,184,8,.15) 0%,transparent 65%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--yellow),var(--gold),transparent)}
+.hero-inner{max-width:800px;margin:0 auto;position:relative}
+.hero-kicker{font-size:.72rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;display:flex;align-items:center;gap:8px}
+.hero-kicker::before{content:'';width:28px;height:2px;background:var(--gold)}
+.hero-h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.4rem);font-weight:900;color:var(--offwhite);line-height:1.1;margin-bottom:20px}
+.hero-h1 em{color:var(--yellow);font-style:normal}
+.hero-p{font-size:1rem;color:var(--g400);max-width:520px;line-height:1.8;margin-bottom:36px}
+.hero-pills{display:flex;gap:10px;flex-wrap:wrap}
+.pill{display:flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid rgba(255,230,0,.2);border-radius:100px;font-size:.75rem;font-weight:500;color:var(--g400)}
+.pill-dot{width:6px;height:6px;border-radius:50%;background:var(--yellow);flex-shrink:0}
+
+/* ── PROGRESS ── */
+.prog-bar-wrap{background:var(--white);border-bottom:1px solid var(--g200);padding:14px 24px;position:sticky;top:68px;z-index:80;box-shadow:0 2px 16px rgba(0,0,0,.06)}
+.prog-track{height:5px;background:var(--g200);border-radius:100px;overflow:hidden;margin-bottom:12px}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--yellow));border-radius:100px;transition:width .5s cubic-bezier(.4,0,.2,1);width:12.5%}
+.prog-dots{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.pdot{width:30px;height:30px;border-radius:50%;border:2px solid var(--g200);background:transparent;font-size:.65rem;font-weight:700;color:var(--g400);cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif;display:flex;align-items:center;justify-content:center}
+.pdot.done{background:var(--gold);border-color:var(--gold);color:var(--black)}
+.pdot.active{background:var(--yellow);border-color:var(--yellow);color:var(--black);transform:scale(1.2);box-shadow:0 0 0 4px rgba(255,230,0,.25)}
+.prog-label{text-align:center;font-size:.72rem;color:var(--g600);margin-top:8px;font-weight:500}
+
+/* ── MAIN ── */
+.main{max-width:800px;margin:0 auto;padding:40px 24px 120px}
+
+/* ── STEP ── */
+.step{display:none;animation:up .4s ease both}
+.step.active{display:block}
+@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+
+.step-hdr{display:flex;align-items:flex-start;gap:18px;margin-bottom:32px;padding-bottom:24px;border-bottom:2px solid var(--g200)}
+.step-num{font-family:'Playfair Display',serif;font-weight:900;font-size:2.2rem;color:var(--yellow);background:var(--black);width:60px;height:60px;border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;line-height:1}
+.step-ttl{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:700;margin-bottom:4px}
+.step-sub{font-size:.88rem;color:var(--g600)}
+
+/* ── GRID ── */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.full{grid-column:1/-1}
+
+/* ── FIELDS ── */
+.fl{display:flex;flex-direction:column;gap:7px}
+.lbl{font-size:.72rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--black)}
+.req{color:var(--gold)}
+.inp,.txa{width:100%;padding:13px 16px;border:2px solid var(--g200);border-radius:var(--r);background:var(--white);font-family:'Inter',sans-serif;font-size:.93rem;color:var(--black);outline:none;transition:border-color .2s,box-shadow .2s;resize:vertical}
+.inp:focus,.txa:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(205,184,8,.15)}
+.inp::placeholder,.txa::placeholder{color:var(--g400)}
+.inp.err,.txa.err{border-color:#e53e3e;box-shadow:0 0 0 4px rgba(229,62,62,.1)}
+.inp:disabled{background:var(--g100);color:var(--g400);cursor:not-allowed}
+
+/* ── RADIO CARDS ── */
+.rgroup{display:flex;gap:12px;flex-wrap:wrap}
+.rcard{flex:1;min-width:140px;display:flex;align-items:center;gap:10px;padding:13px 16px;border:2px solid var(--g200);border-radius:var(--r);cursor:pointer;transition:all .2s;background:var(--white)}
+.rcard:hover{border-color:var(--gold)}
+.rcard input{display:none}
+.rdot{width:18px;height:18px;border-radius:50%;border:2px solid var(--g200);flex-shrink:0;position:relative;transition:all .2s}
+.rcard input:checked~.rdot{border-color:var(--gold);background:var(--gold)}
+.rcard input:checked~.rdot::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:5px;height:5px;border-radius:50%;background:var(--black)}
+.rcard:has(input:checked){border-color:var(--yellow);background:rgba(255,230,0,.07)}
+.rtxt{font-size:.9rem;color:var(--g600)}
+.rcard:has(input:checked) .rtxt{color:var(--black);font-weight:500}
+
+/* ── CHECK CARDS ── */
+.ckgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.ckcard{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 12px;border:2px solid var(--g200);border-radius:var(--r);cursor:pointer;transition:all .2s;background:var(--white);text-align:center}
+.ckcard:hover{border-color:var(--gold);transform:translateY(-2px)}
+.ckcard input{display:none}
+.ckbox{width:20px;height:20px;border:2px solid var(--g200);border-radius:5px;position:relative;transition:all .2s}
+.ckcard input:checked~.ckbox{background:var(--yellow);border-color:var(--yellow)}
+.ckcard input:checked~.ckbox::after{content:'✓';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:.7rem;font-weight:700;color:var(--black)}
+.ckcard:has(input:checked){border-color:var(--yellow);background:rgba(255,230,0,.08)}
+.ck-ico{font-size:1.7rem}
+.ck-lbl{font-size:.78rem;font-weight:600;color:var(--black)}
+
+/* ── OBJECTIVES ── */
+.objgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.objcard{display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 10px;border:2px solid var(--g200);border-radius:var(--r);cursor:pointer;transition:all .2s;background:var(--white);text-align:center}
+.objcard:hover{border-color:var(--gold);transform:translateY(-3px)}
+.objcard input{display:none}
+.objcard:has(input:checked){border-color:var(--yellow);background:rgba(255,230,0,.1);transform:translateY(-3px);box-shadow:0 8px 24px rgba(205,184,8,.2)}
+.obj-ico{font-size:1.9rem}
+.obj-lbl{font-size:.78rem;font-weight:600;color:var(--black);line-height:1.3}
+
+/* ── HORÁRIOS ── */
+.hgrid{display:flex;flex-direction:column;gap:10px}
+.hrow{display:flex;align-items:center;gap:16px;padding:14px 18px;background:var(--white);border:2px solid var(--g200);border-radius:var(--r);transition:border-color .2s}
+.hrow:has(.dchk:checked){border-color:var(--g200)}
+.dtog{display:flex;align-items:center;gap:10px;min-width:155px}
+.tswitch{position:relative;width:42px;height:23px;flex-shrink:0;cursor:pointer;display:inline-block}
+.tswitch input{display:none}
+.tslider{position:absolute;inset:0;background:var(--g200);border-radius:100px;transition:background .2s}
+.tslider::before{content:'';position:absolute;left:3px;top:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.tswitch input:checked+.tslider{background:var(--gold)}
+.tswitch input:checked+.tslider::before{transform:translateX(19px)}
+.dname{font-size:.83rem;font-weight:600;color:var(--black)}
+.dhours{display:flex;align-items:center;gap:8px;flex:1}
+.dhours.dis .inp{background:var(--g100);color:var(--g400)}
+.tsep{font-size:.8rem;color:var(--g600);flex-shrink:0}
+.tinp{max-width:90px;flex:1}
+
+/* ── SUB GROUP ── */
+.subg{padding:18px;background:var(--g100);border-radius:var(--r);border:1px solid var(--g200)}
+.hidden{display:none!important}
+
+/* ── NAV ── */
+.fnav{display:flex;justify-content:flex-end;gap:12px;margin-top:36px;padding-top:28px;border-top:2px solid var(--g200)}
+.btn{font-family:'Inter',sans-serif;font-weight:600;font-size:.88rem;padding:13px 26px;border-radius:100px;border:none;cursor:pointer;transition:all .2s;display:inline-flex;align-items:center;gap:6px;letter-spacing:.02em}
+.btn-p{background:var(--yellow);color:var(--black)}
+.btn-p:hover{background:var(--gold);transform:translateY(-2px);box-shadow:0 8px 24px rgba(205,184,8,.4)}
+.btn-g{background:transparent;color:var(--black);border:2px solid var(--g200)}
+.btn-g:hover{border-color:var(--black)}
+
+/* ── MODAL ── */
+.moverlay{position:fixed;inset:0;background:rgba(26,26,0,.75);backdrop-filter:blur(6px);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.moverlay.open{opacity:1;pointer-events:all}
+.mbox{background:var(--white);border-radius:var(--rl);padding:40px 32px;max-width:500px;width:100%;border:2px solid var(--yellow);box-shadow:0 24px 80px rgba(0,0,0,.25);transform:scale(.9) translateY(20px);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.moverlay.open .mbox{transform:scale(1) translateY(0)}
+.m-ico{font-size:2.8rem;margin-bottom:14px}
+.m-ttl{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:700;margin-bottom:10px}
+.m-txt{font-size:.9rem;color:var(--g600);line-height:1.7;margin-bottom:20px}
+.msum{background:var(--g100);border-radius:var(--r);padding:14px;margin-bottom:22px;font-size:.8rem;color:var(--g600);line-height:1.9;max-height:150px;overflow-y:auto}
+.msum strong{color:var(--black)}
+.macts{display:flex;gap:10px;flex-wrap:wrap}
+.macts .btn{flex:1;justify-content:center}
+
+/* ── SUCCESS ── */
+.succ{position:fixed;inset:0;background:var(--offwhite);z-index:300;display:flex;align-items:center;justify-content:center;padding:24px}
+.succ.hidden{display:none!important}
+.succ-in{text-align:center;max-width:440px}
+.succ-ico{font-size:4rem;margin-bottom:20px;animation:pulse 2s ease infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.succ-ttl{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:900;margin-bottom:12px}
+.succ-p{font-size:.93rem;color:var(--g600);line-height:1.8;margin-bottom:28px}
+.succ-brand{font-size:.75rem;color:var(--g400);margin-top:20px;letter-spacing:.06em}
+.succ-brand strong{color:var(--gold)}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--black);color:var(--offwhite);font-size:.82rem;font-weight:500;padding:11px 22px;border-radius:100px;z-index:400;transition:transform .35s cubic-bezier(.34,1.56,.64,1);border:1px solid rgba(255,230,0,.2);white-space:nowrap;max-width:90vw;white-space:normal;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast.err{background:#2d1010;border-color:rgba(229,62,62,.3)}
+
+/* ── FOOTER ── */
+.footer{background:var(--black);padding:28px 24px;text-align:center;border-top:3px solid var(--yellow);margin-top:0}
+.footer-brand{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;color:var(--offwhite)}
+.footer-brand span{color:var(--yellow)}
+.footer-sub{font-size:.72rem;color:var(--g400);margin-top:4px;letter-spacing:.06em;text-transform:uppercase}
+
+/* ── RESPONSIVE ── */
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr}
+  .full{grid-column:1}
+  .hrow{flex-direction:column;align-items:flex-start;gap:10px}
+  .dtog{min-width:auto}
+  .dhours{width:100%}
+  .tinp{max-width:none}
+  .step-hdr{gap:12px}
+  .step-num{width:48px;height:48px;font-size:1.6rem}
+  .step-ttl{font-size:1.25rem}
+  .objgrid{grid-template-columns:repeat(2,1fr)}
+  .mbox{padding:28px 20px}
+  .macts{flex-direction:column}
+  .hdr-tag{display:none}
+  .rgroup{flex-direction:column}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-brand">
+    <div class="hdr-monogram">R</div>
+    <div class="hdr-name">Rose Rocha SEO<span>Especialista em SEO Local</span></div>
+  </div>
+  <div class="hdr-tag">Google Business Profile</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <p class="hero-kicker">Rose Rocha SEO — Onboarding do Cliente</p>
+    <h1 class="hero-h1">Vamos colocar sua empresa<br>no topo do <em>Google Maps</em></h1>
+    <p class="hero-p">Preencha as informações abaixo para que possamos criar ou otimizar o seu Perfil da Empresa no Google com máxima qualidade.</p>
+    <div class="hero-pills">
+      <span class="pill"><span class="pill-dot"></span>8 etapas rápidas</span>
+      <span class="pill"><span class="pill-dot"></span>~10 minutos</span>
+      <span class="pill"><span class="pill-dot"></span>100% seguro</span>
+      <span class="pill"><span class="pill-dot"></span>Resultados comprovados</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRESS -->
+<div class="prog-bar-wrap" id="progWrap">
+  <div class="prog-track"><div class="prog-fill" id="progFill"></div></div>
+  <div class="prog-dots" id="progDots"></div>
+  <p class="prog-label" id="progLabel"></p>
+</div>
+
+<!-- FORM -->
+<main class="main">
+
+  <!-- STEP 1 -->
+  <section class="step active" id="step-1">
+    <div class="step-hdr">
+      <div class="step-num">01</div>
+      <div><h2 class="step-ttl">Dados Básicos</h2><p class="step-sub">Informações de contato da empresa e responsável.</p></div>
+    </div>
+    <div class="grid">
+      <div class="fl full"><label class="lbl">Nome da Empresa <span class="req">*</span></label><input class="inp" id="nomeEmpresa" type="text" placeholder="Ex: Clínica Odontológica Silva" required/></div>
+      <div class="fl"><label class="lbl">Nome do Responsável <span class="req">*</span></label><input class="inp" id="nomeResponsavel" type="text" placeholder="Seu nome completo" required/></div>
+      <div class="fl"><label class="lbl">WhatsApp <span class="req">*</span></label><input class="inp" id="whatsapp" type="tel" placeholder="(16) 99999-9999" required/></div>
+      <div class="fl"><label class="lbl">E-mail <span class="req">*</span></label><input class="inp" id="email" type="email" placeholder="contato@suaempresa.com.br" required/></div>
+      <div class="fl"><label class="lbl">Site</label><input class="inp" id="site" type="url" placeholder="https://www.suaempresa.com.br"/></div>
+      <div class="fl"><label class="lbl">Instagram</label><input class="inp" id="instagram" type="text" placeholder="@suaempresa"/></div>
+      <div class="fl"><label class="lbl">Facebook</label><input class="inp" id="facebook" type="text" placeholder="facebook.com/suaempresa"/></div>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" id="step-2">
+    <div class="step-hdr">
+      <div class="step-num">02</div>
+      <div><h2 class="step-ttl">Informações do Negócio</h2><p class="step-sub">Conte sobre o que você faz e seus diferenciais.</p></div>
+    </div>
+    <div class="grid">
+      <div class="fl full"><label class="lbl">Principal Serviço ou Produto <span class="req">*</span></label><input class="inp" id="principalServico" type="text" placeholder="Ex: Ortodontia, Clareamento Dental" required/></div>
+      <div class="fl full"><label class="lbl">Todos os Serviços Oferecidos <span class="req">*</span></label><textarea class="txa" id="todosServicos" rows="4" placeholder="Liste todos os seus serviços, um por linha ou separados por vírgula." required></textarea></div>
+      <div class="fl full"><label class="lbl">Quais Cidades Atende? <span class="req">*</span></label><input class="inp" id="cidadesAtende" type="text" placeholder="Ex: Ribeirão Preto, Sertãozinho, Jaboticabal" required/></div>
+      <div class="fl"><label class="lbl">Há Quanto Tempo a Empresa Existe?</label><input class="inp" id="tempoEmpresa" type="text" placeholder="Ex: 5 anos"/></div>
+      <div class="fl full"><label class="lbl">Qual o Diferencial da Empresa? <span class="req">*</span></label><textarea class="txa" id="diferencial" rows="3" placeholder="O que faz sua empresa ser única?" required></textarea></div>
+      <div class="fl full"><label class="lbl">Quais Problemas Resolve para o Cliente?</label><textarea class="txa" id="problemasResolve" rows="3" placeholder="Descreva as dores que seus clientes têm e como você as resolve."></textarea></div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" id="step-3">
+    <div class="step-hdr">
+      <div class="step-num">03</div>
+      <div><h2 class="step-ttl">Endereço</h2><p class="step-sub">Localização física ou área de cobertura do negócio.</p></div>
+    </div>
+    <div class="grid">
+      <div class="fl full">
+        <label class="lbl">A Empresa Possui Atendimento Presencial? <span class="req">*</span></label>
+        <div class="rgroup">
+          <label class="rcard"><input type="radio" name="presencial" value="sim" id="pSim"/><span class="rdot"></span><span class="rtxt">✅ Sim, temos endereço físico</span></label>
+          <label class="rcard"><input type="radio" name="presencial" value="nao" id="pNao"/><span class="rdot"></span><span class="rtxt">🚗 Não, atendemos no cliente</span></label>
+        </div>
+      </div>
+      <div id="grpFisico" class="fl full hidden subg">
+        <div class="grid">
+          <div class="fl full"><label class="lbl">Endereço Completo</label><input class="inp" id="enderecoCompleto" type="text" placeholder="Rua, Avenida..."/></div>
+          <div class="fl"><label class="lbl">Número</label><input class="inp" id="numero" type="text" placeholder="123"/></div>
+          <div class="fl"><label class="lbl">CEP</label><input class="inp" id="cep" type="text" placeholder="14000-000"/></div>
+          <div class="fl full"><label class="lbl">Complemento</label><input class="inp" id="complemento" type="text" placeholder="Sala, andar, bloco..."/></div>
+        </div>
+      </div>
+      <div id="grpCob" class="fl full hidden subg">
+        <div class="grid">
+          <div class="fl full">
+            <label class="lbl">Atua em Área de Cobertura?</label>
+            <div class="rgroup">
+              <label class="rcard"><input type="radio" name="cobertura" value="sim"/><span class="rdot"></span><span class="rtxt">Sim</span></label>
+              <label class="rcard"><input type="radio" name="cobertura" value="nao"/><span class="rdot"></span><span class="rtxt">Não</span></label>
+            </div>
+          </div>
+          <div class="fl full"><label class="lbl">Quais Cidades Atende?</label><input class="inp" id="cidadesCobertura" type="text" placeholder="Ex: Ribeirão Preto, Sertãozinho..."/></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" id="step-4">
+    <div class="step-hdr">
+      <div class="step-num">04</div>
+      <div><h2 class="step-ttl">Horários de Funcionamento</h2><p class="step-sub">Ative os dias e informe os horários. Deixe desativado se não funcionar.</p></div>
+    </div>
+    <div class="hgrid">
+      <div class="hrow"><div class="dtog"><label class="tswitch"><input type="checkbox" class="dchk" id="chk-segunda" checked/><span class="tslider"></span></label><span class="dname">Segunda</span></div><div class="dhours"><input class="inp tinp" type="text" id="seg-ab" placeholder="08:00"/><span class="tsep">às</span><input class="inp tinp" type="text" id="seg-fe" placeholder="18:00"/></div></div>
+      <div class="hrow"><div class="dtog"><label class="tswitch"><input type="checkbox" class="dchk" id="chk-terca" checked/><span class="tslider"></span></label><span class="dname">Terça</span></div><div class="dhours"><input class="inp tinp" type="text" id="ter-ab" placeholder="08:00"/><span class="tsep">às</span><input class="inp tinp" type="text" id="ter-fe" placeholder="18:00"/></div></div>
+      <div class="hrow"><div class="dtog"><label class="tswitch"><input type="checkbox" class="dchk" id="chk-quarta" checked/><span class="tslider"></span></label><span class="dname">Quarta</span></div><div class="dhours"><input class="inp tinp" type="text" id="qua-ab" placeholder="08:00"/><span class="tsep">às</span><input class="inp tinp" type="text" id="qua-fe" placeholder="18:00"/></div></div>
+      <div class="hrow"><div class="dtog"><label class="tswitch"><input type="checkbox" class="dchk" id="chk-quinta" checked/><span class="tslider"></span></label><span class="dname">Quinta</span></div><div class="dhours"><input class="inp tinp" type="text" id="qui-ab" placeholder="08:00"/><span class="tsep">às</span><input class="inp tinp" type="text" id="qui-fe" placeholder="18:00"/></div></div>
+      <div class="hrow"><div class="dtog"><label class="tswitch"><input type="checkbox" class="dchk" id="chk-sexta" checked/><span class="tslider"></span></label><span class="dname">Sexta</span></div><div class="dhours"><input class="inp tinp" type="text" id="sex-ab" placeholder="08:00"/><span class="tsep">às</span><input class="inp tinp" type="text" id="sex-fe" placeholder="18:00"/></div></div>
+      <div class="hrow"><div class="dtog"><label class="tswitch"><input type="checkbox" class="dchk" id="chk-sabado"/><span class="tslider"></span></label><span class="dname">Sábado</span></div><div class="dhours dis"><input class="inp tinp" type="text" id="sab-ab" placeholder="08:00" disabled/><span class="tsep">às</span><input class="inp tinp" type="text" id="sab-fe" placeholder="13:00" disabled/></div></div>
+      <div class="hrow"><div class="dtog"><label class="tswitch"><input type="checkbox" class="dchk" id="chk-domingo"/><span class="tslider"></span></label><span class="dname">Domingo</span></div><div class="dhours dis"><input class="inp tinp" type="text" id="dom-ab" placeholder="Fechado" disabled/><span class="tsep">às</span><input class="inp tinp" type="text" id="dom-fe" placeholder="Fechado" disabled/></div></div>
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" id="step-5">
+    <div class="step-hdr">
+      <div class="step-num">05</div>
+      <div><h2 class="step-ttl">SEO Local</h2><p class="step-sub">Palavras-chave e posicionamento estratégico no Google Maps.</p></div>
+    </div>
+    <div class="grid">
+      <div class="fl full"><label class="lbl">Palavras que Clientes Usariam para Encontrar Você <span class="req">*</span></label><textarea class="txa" id="palavrasChave" rows="3" placeholder="Ex: dentista Ribeirão Preto, clareamento dental, ortodontista perto de mim..." required></textarea></div>
+      <div class="fl full"><label class="lbl">Principais Concorrentes</label><textarea class="txa" id="concorrentes" rows="3" placeholder="Liste os nomes dos seus principais concorrentes locais."></textarea></div>
+      <div class="fl"><label class="lbl">Bairros que Deseja Aparecer</label><input class="inp" id="bairros" type="text" placeholder="Ex: Centro, Jardim Paulista..."/></div>
+      <div class="fl"><label class="lbl">Cidades que Deseja Aparecer</label><input class="inp" id="cidadesSEO" type="text" placeholder="Ex: Ribeirão Preto, Sertãozinho..."/></div>
+    </div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" id="step-6">
+    <div class="step-hdr">
+      <div class="step-num">06</div>
+      <div><h2 class="step-ttl">Conteúdo Visual</h2><p class="step-sub">Materiais que você já possui para o perfil.</p></div>
+    </div>
+    <div class="grid">
+      <div class="fl full">
+        <label class="lbl" style="margin-bottom:10px;display:block">Marque os materiais que você já possui:</label>
+        <div class="ckgrid">
+          <label class="ckcard"><input type="checkbox" id="temLogo" value="Logotipo"/><span class="ckbox"></span><span class="ck-ico">🎨</span><span class="ck-lbl">Logotipo</span></label>
+          <label class="ckcard"><input type="checkbox" id="temFotos" value="Fotos profissionais"/><span class="ckbox"></span><span class="ck-ico">📸</span><span class="ck-lbl">Fotos Profissionais</span></label>
+          <label class="ckcard"><input type="checkbox" id="temVideos" value="Vídeos"/><span class="ckbox"></span><span class="ck-ico">🎥</span><span class="ck-lbl">Vídeos</span></label>
+          <label class="ckcard"><input type="checkbox" id="temIdentidade" value="Identidade visual"/><span class="ckbox"></span><span class="ck-ico">✏️</span><span class="ck-lbl">Identidade Visual</span></label>
+        </div>
+      </div>
+      <div class="fl full"><label class="lbl">Observações sobre o Conteúdo</label><textarea class="txa" id="obsConteudo" rows="3" placeholder="Algo importante sobre os materiais que você tem ou precisa produzir..."></textarea></div>
+    </div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" id="step-7">
+    <div class="step-hdr">
+      <div class="step-num">07</div>
+      <div><h2 class="step-ttl">Avaliações no Google</h2><p class="step-sub">Situação atual do seu Perfil da Empresa no Google.</p></div>
+    </div>
+    <div class="grid">
+      <div class="fl full">
+        <label class="lbl">Já Possui Perfil da Empresa no Google?</label>
+        <div class="rgroup">
+          <label class="rcard"><input type="radio" name="temPerfil" value="sim"/><span class="rdot"></span><span class="rtxt">✅ Sim, já tenho</span></label>
+          <label class="rcard"><input type="radio" name="temPerfil" value="nao"/><span class="rdot"></span><span class="rtxt">❌ Ainda não tenho</span></label>
+        </div>
+      </div>
+      <div class="fl full"><label class="lbl">Link do Perfil Atual</label><input class="inp" id="linkPerfil" type="url" placeholder="https://g.page/suaempresa"/></div>
+      <div class="fl"><label class="lbl">Quantas Avaliações Possui?</label><input class="inp" id="qtdAvaliacoes" type="number" placeholder="0" min="0"/></div>
+      <div class="fl full">
+        <label class="lbl">Deseja Aumentar as Avaliações?</label>
+        <div class="rgroup">
+          <label class="rcard"><input type="radio" name="aumentarAval" value="sim"/><span class="rdot"></span><span class="rtxt">Sim, quero mais avaliações</span></label>
+          <label class="rcard"><input type="radio" name="aumentarAval" value="nao"/><span class="rdot"></span><span class="rtxt">Ainda não é prioridade</span></label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STEP 8 -->
+  <section class="step" id="step-8">
+    <div class="step-hdr">
+      <div class="step-num">08</div>
+      <div><h2 class="step-ttl">Objetivos Principais</h2><p class="step-sub">O que você quer alcançar com o Google Business Profile?</p></div>
+    </div>
+    <div class="grid">
+      <div class="fl full">
+        <label class="lbl" style="margin-bottom:10px;display:block">Selecione seus objetivos (pode marcar mais de um):</label>
+        <div class="objgrid">
+          <label class="objcard"><input type="checkbox" name="objetivo" value="Mais ligações"/><span class="obj-ico">📞</span><span class="obj-lbl">Mais Ligações</span></label>
+          <label class="objcard"><input type="checkbox" name="objetivo" value="Mais WhatsApp"/><span class="obj-ico">💬</span><span class="obj-lbl">Mais WhatsApp</span></label>
+          <label class="objcard"><input type="checkbox" name="objetivo" value="Mais visitas na loja"/><span class="obj-ico">🏪</span><span class="obj-lbl">Mais Visitas na Loja</span></label>
+          <label class="objcard"><input type="checkbox" name="objetivo" value="Mais agendamentos"/><span class="obj-ico">📅</span><span class="obj-lbl">Mais Agendamentos</span></label>
+          <label class="objcard"><input type="checkbox" name="objetivo" value="Mais vendas"/><span class="obj-ico">💰</span><span class="obj-lbl">Mais Vendas</span></label>
+          <label class="objcard"><input type="checkbox" name="objetivo" value="Mais autoridade local"/><span class="obj-ico">⭐</span><span class="obj-lbl">Mais Autoridade Local</span></label>
+        </div>
+      </div>
+      <div class="fl full"><label class="lbl">Observações Finais</label><textarea class="txa" id="obsFinais" rows="4" placeholder="Alguma informação adicional importante?"></textarea></div>
+    </div>
+  </section>
+
+  <!-- NAV BUTTONS -->
+  <div class="fnav">
+    <button class="btn btn-g" id="btnPrev" onclick="prevStep()" style="display:none">← Voltar</button>
+    <button class="btn btn-p" id="btnNext" onclick="nextStep()">Próxima Etapa →</button>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-brand">Rose Rocha <span>SEO</span></div>
+  <div class="footer-sub">Especialista em Google Business Profile • SEO Local</div>
+</footer>
+
+<!-- MODAL -->
+<div class="moverlay" id="modal">
+  <div class="mbox">
+    <div class="m-ico">🚀</div>
+    <h3 class="m-ttl">Tudo pronto!</h3>
+    <p class="m-txt">Suas informações serão enviadas para a Rose Rocha SEO via WhatsApp. Clique no botão e envie a mensagem para iniciarmos seu projeto.</p>
+    <div class="msum" id="modalSum"></div>
+    <div class="macts">
+      <button class="btn btn-g" onclick="closeModal()">✏️ Editar</button>
+      <button class="btn btn-p" onclick="enviarWhatsApp()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Enviar pelo WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS -->
+<div class="succ hidden" id="succ">
+  <div class="succ-in">
+    <div class="succ-ico">✅</div>
+    <h2 class="succ-ttl">Enviado com sucesso!</h2>
+    <p class="succ-p">O WhatsApp foi aberto com todas as suas informações. A Rose Rocha SEO entrará em contato em breve para iniciar o seu projeto no Google.</p>
+    <button class="btn btn-p" onclick="location.reload()">Novo preenchimento</button>
+    <p class="succ-brand">Powered by <strong>Rose Rocha SEO</strong></p>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const TOTAL=8;
+let cur=1;
+const labels=['Dados Básicos','Informações do Negócio','Endereço','Horários','SEO Local','Conteúdo Visual','Avaliações','Objetivos'];
+
+// Init
+document.addEventListener('DOMContentLoaded',()=>{
+  buildDots();
+  updateUI();
+  loadSaved();
+  setupPresencial();
+  setupDayToggles();
+  document.querySelector('.main').addEventListener('input',debounce(save,1000));
+  document.querySelector('.main').addEventListener('change',debounce(save,500));
+  document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+});
+
+function buildDots(){
+  const c=document.getElementById('progDots');c.innerHTML='';
+  for(let i=1;i<=TOTAL;i++){
+    const b=document.createElement('button');
+    b.className='pdot'+(i===1?' active':'');
+    b.textContent=i;b.title=labels[i-1];
+    b.onclick=()=>goTo(i);
+    c.appendChild(b);
+  }
+}
+
+function updateUI(){
+  document.getElementById('progFill').style.width=(cur/TOTAL*100)+'%';
+  document.getElementById('progLabel').textContent=`Etapa ${cur} de ${TOTAL} — ${labels[cur-1]}`;
+  document.querySelectorAll('.pdot').forEach((d,i)=>{
+    d.className='pdot'+(i+1<cur?' done':i+1===cur?' active':'');
+  });
+  document.getElementById('btnPrev').style.display=cur>1?'inline-flex':'none';
+  document.getElementById('btnNext').textContent=cur===TOTAL?'✅ Revisar e Enviar':'Próxima Etapa →';
+}
+
+function goTo(n){
+  if(n<1||n>TOTAL)return;
+  document.getElementById('step-'+cur).classList.remove('active');
+  cur=n;
+  document.getElementById('step-'+cur).classList.add('active');
+  updateUI();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function nextStep(){
+  if(!validate())return;
+  save();
+  if(cur===TOTAL){openModal();return;}
+  goTo(cur+1);
+}
+function prevStep(){if(cur>1)goTo(cur-1);}
+
+function validate(){
+  const s=document.getElementById('step-'+cur);
+  let ok=true;
+  s.querySelectorAll('[required]').forEach(el=>{
+    el.classList.remove('err');
+    if(!el.value.trim()){el.classList.add('err');ok=false;}
+  });
+  if(cur===3){
+    const ch=document.querySelector('input[name="presencial"]:checked');
+    if(!ch){showToast('⚠️ Selecione se possui atendimento presencial.','err');return false;}
+  }
+  if(!ok){
+    showToast('⚠️ Preencha os campos obrigatórios antes de continuar.','err');
+    const f=s.querySelector('.err');if(f)f.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+  return ok;
+}
+
+function setupPresencial(){
+  document.querySelectorAll('input[name="presencial"]').forEach(r=>{
+    r.addEventListener('change',()=>{
+      document.getElementById('grpFisico').classList[r.value==='sim'?'remove':'add']('hidden');
+      document.getElementById('grpCob').classList[r.value==='nao'?'remove':'add']('hidden');
+    });
+  });
+}
+
+function setupDayToggles(){
+  document.querySelectorAll('.dchk').forEach(cb=>{
+    cb.addEventListener('change',function(){
+      const row=this.closest('.hrow');
+      const hd=row.querySelector('.dhours');
+      const ins=hd.querySelectorAll('input');
+      if(this.checked){hd.classList.remove('dis');ins.forEach(i=>i.disabled=false);}
+      else{hd.classList.add('dis');ins.forEach(i=>{i.disabled=true;i.value=''});}
+    });
+  });
+}
+
+function collectData(){
+  const g=id=>(document.getElementById(id)?.value||'').trim();
+  const r=name=>{const e=document.querySelector(`input[name="${name}"]:checked`);return e?e.value:'Não informado';};
+  const days=[
+    {id:'segunda',ab:'seg-ab',fe:'seg-fe'},{id:'terca',ab:'ter-ab',fe:'ter-fe'},
+    {id:'quarta',ab:'qua-ab',fe:'qua-fe'},{id:'quinta',ab:'qui-ab',fe:'qui-fe'},
+    {id:'sexta',ab:'sex-ab',fe:'sex-fe'},{id:'sabado',ab:'sab-ab',fe:'sab-fe'},
+    {id:'domingo',ab:'dom-ab',fe:'dom-fe'}
+  ];
+  const nomes=['Segunda','Terça','Quarta','Quinta','Sexta','Sábado','Domingo'];
+  const horarios=days.map((d,i)=>{
+    const chk=document.getElementById('chk-'+d.id);
+    if(!chk||!chk.checked)return `${nomes[i]}: Fechado`;
+    const ab=g(d.ab),fe=g(d.fe);
+    return ab||fe?`${nomes[i]}: ${ab||'?'} às ${fe||'?'}`:`${nomes[i]}: Fechado`;
+  }).join('\n');
+  const conteudo=['temLogo','temFotos','temVideos','temIdentidade'].filter(id=>document.getElementById(id)?.checked).map(id=>document.getElementById(id).value).join(', ')||'Nenhum';
+  const objetivos=[...document.querySelectorAll('input[name="objetivo"]:checked')].map(e=>e.value).join(', ')||'Não selecionado';
+  const presencial=r('presencial');
+  const enderecoInfo=presencial==='sim'
+    ?`${g('enderecoCompleto')||'—'}, Nº ${g('numero')||'—'}${g('complemento')?', '+g('complemento'):''} — CEP: ${g('cep')||'—'}`
+    :`Área de cobertura: ${g('cidadesCobertura')||g('cidadesAtende')||'—'}`;
+  return{nomeEmpresa:g('nomeEmpresa'),nomeResponsavel:g('nomeResponsavel'),whatsapp:g('whatsapp'),email:g('email'),site:g('site')||'Não informado',instagram:g('instagram')||'Não informado',facebook:g('facebook')||'Não informado',principalServico:g('principalServico'),todosServicos:g('todosServicos'),cidadesAtende:g('cidadesAtende'),tempoEmpresa:g('tempoEmpresa')||'Não informado',diferencial:g('diferencial'),problemasResolve:g('problemasResolve')||'Não informado',presencial,enderecoInfo,horarios,palavrasChave:g('palavrasChave'),concorrentes:g('concorrentes')||'Não informado',bairros:g('bairros')||'Não informado',cidadesSEO:g('cidadesSEO')||'Não informado',conteudo,obsConteudo:g('obsConteudo')||'Nenhuma',temPerfil:r('temPerfil'),linkPerfil:g('linkPerfil')||'Não informado',qtdAvaliacoes:g('qtdAvaliacoes')||'0',aumentarAval:r('aumentarAval'),objetivos,obsFinais:g('obsFinais')||'Nenhuma'};
+}
+
+function openModal(){
+  if(!validate())return;save();
+  const d=collectData();
+  document.getElementById('modalSum').innerHTML=`<strong>Empresa:</strong> ${d.nomeEmpresa}<br><strong>Responsável:</strong> ${d.nomeResponsavel}<br><strong>WhatsApp:</strong> ${d.whatsapp}<br><strong>Serviço:</strong> ${d.principalServico}<br><strong>Cidades:</strong> ${d.cidadesAtende}<br><strong>Objetivos:</strong> ${d.objetivos}`;
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+
+function enviarWhatsApp(){
+  const d=collectData();
+  const msg=`📍 NOVO CLIENTE — GOOGLE BUSINESS PROFILE
+━━━━━━━━━━━━━━━━━━━━━━
+📋 DADOS DA EMPRESA
+━━━━━━━━━━━━━━━━━━━━━━
+🏢 EMPRESA: ${d.nomeEmpresa}
+👤 RESPONSÁVEL: ${d.nomeResponsavel}
+📱 WHATSAPP: ${d.whatsapp}
+📧 EMAIL: ${d.email}
+🌐 SITE: ${d.site}
+📷 INSTAGRAM: ${d.instagram}
+👍 FACEBOOK: ${d.facebook}
+
+━━━━━━━━━━━━━━━━━━━━━━
+💼 INFORMAÇÕES DO NEGÓCIO
+━━━━━━━━━━━━━━━━━━━━━━
+🎯 PRINCIPAL SERVIÇO: ${d.principalServico}
+📋 TODOS OS SERVIÇOS: ${d.todosServicos}
+🗺️ CIDADES: ${d.cidadesAtende}
+⏳ TEMPO DE EMPRESA: ${d.tempoEmpresa}
+🏆 DIFERENCIAL: ${d.diferencial}
+💡 PROBLEMAS QUE RESOLVE: ${d.problemasResolve}
+
+━━━━━━━━━━━━━━━━━━━━━━
+📍 ENDEREÇO
+━━━━━━━━━━━━━━━━━━━━━━
+${d.enderecoInfo}
+
+━━━━━━━━━━━━━━━━━━━━━━
+🕐 HORÁRIOS
+━━━━━━━━━━━━━━━━━━━━━━
+${d.horarios}
+
+━━━━━━━━━━━━━━━━━━━━━━
+🔍 SEO LOCAL
+━━━━━━━━━━━━━━━━━━━━━━
+🔑 PALAVRAS-CHAVE: ${d.palavrasChave}
+🆚 CONCORRENTES: ${d.concorrentes}
+🏘️ BAIRROS: ${d.bairros}
+🌆 CIDADES P/ APARECER: ${d.cidadesSEO}
+
+━━━━━━━━━━━━━━━━━━━━━━
+🎨 CONTEÚDO VISUAL
+━━━━━━━━━━━━━━━━━━━━━━
+✅ POSSUI: ${d.conteudo}
+📝 OBS: ${d.obsConteudo}
+
+━━━━━━━━━━━━━━━━━━━━━━
+⭐ AVALIAÇÕES
+━━━━━━━━━━━━━━━━━━━━━━
+🗂️ TEM PERFIL: ${d.temPerfil}
+🔗 LINK: ${d.linkPerfil}
+⭐ QTD AVALIAÇÕES: ${d.qtdAvaliacoes}
+📈 QUER MAIS: ${d.aumentarAval}
+
+━━━━━━━━━━━━━━━━━━━━━━
+🎯 OBJETIVOS
+━━━━━━━━━━━━━━━━━━━━━━
+🚀 ${d.objetivos}
+💬 OBS FINAIS: ${d.obsFinais}
+
+━━━━━━━━━━━━━━━━━━━━━━
+📅 Enviado em: ${new Date().toLocaleString('pt-BR')}
+🌟 Via Rose Rocha SEO — Google Business Profile`;
+
+  const url='https://wa.me/5516994255460?text='+encodeURIComponent(msg);
+  window.open(url,'_blank');
+  closeModal();
+  localStorage.removeItem('gbp_rrseo');
+  document.getElementById('succ').classList.remove('hidden');
+}
+
+// Local storage
+function save(){
+  const snap={};
+  document.querySelectorAll('input:not([type=radio]):not([type=checkbox]):not(.dchk),textarea').forEach(el=>{if(el.id)snap[el.id]=el.value;});
+  document.querySelectorAll('input[type=radio]:checked').forEach(el=>{snap['r_'+el.name]=el.value;});
+  document.querySelectorAll('input[type=checkbox]:not(.dchk)').forEach(el=>{if(el.id)snap['c_'+el.id]=el.checked;});
+  document.querySelectorAll('.dchk').forEach(el=>{snap['d_'+el.id]=el.checked;});
+  localStorage.setItem('gbp_rrseo',JSON.stringify(snap));
+}
+
+function loadSaved(){
+  const raw=localStorage.getItem('gbp_rrseo');
+  if(!raw)return;
+  try{
+    const data=JSON.parse(raw);
+    Object.entries(data).forEach(([k,v])=>{
+      if(k.startsWith('r_')||k.startsWith('c_')||k.startsWith('d_'))return;
+      const el=document.getElementById(k);if(el)el.value=v;
+    });
+    Object.entries(data).forEach(([k,v])=>{
+      if(!k.startsWith('r_'))return;
+      const el=document.querySelector(`input[name="${k.slice(2)}"][value="${v}"]`);
+      if(el){el.checked=true;el.dispatchEvent(new Event('change'));}
+    });
+    Object.entries(data).forEach(([k,v])=>{
+      if(!k.startsWith('c_'))return;
+      const el=document.getElementById(k.slice(2));if(el)el.checked=v;
+    });
+    Object.entries(data).forEach(([k,v])=>{
+      if(!k.startsWith('d_'))return;
+      const el=document.getElementById(k.slice(2));
+      if(el){el.checked=v;el.dispatchEvent(new Event('change'));}
+    });
+    showToast('💾 Progresso anterior restaurado!');
+  }catch(e){}
+}
+
+function showToast(msg,type=''){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className='toast show'+(type==='err'?' err':'');
+  setTimeout(()=>{t.className='toast';},3500);
+}
+
+function debounce(fn,d){let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),d);};}
+</script>
+</body>
+</html>
